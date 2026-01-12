@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Matcher - Match Face</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input[type="file"] {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px;
+
+      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }.
+    back-link-container{
+      text-align: center;
+      margin-top: 20px;
+    }
+    .back-link {
+      display: inline-block;
+      padding: 6px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .back-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+
+      background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+    }
+
+    .result {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .result img {
+      width: 180px;
+      margin-top: 15px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .note {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.95em;
+      color: #555;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      input, button {
+        font-size: 14px;
+      }
+
+      .result img {
+        width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Match Face</h2>
+
+    <form id="matchForm" method="POST" action="{% url 'check_matching' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="file" name="photo" required>
+      <button type="submit">Match</button>
+    </form>
+    <div class="note">Upload a photo to find the best match from the database.</div>
+
+    <div class="result" id="result">
+      <!-- Matched results will appear here if handled server-side -->
+    </div>
+    <div class="back-link-container">
+    <a href="{% url 'home' %}" class="back-link">Back to Home</a>
+    <a href="{% url 'create_person' %}" class="back-link">Add Person</a>
+    </div>
+  </div>
+</body>
+</html>

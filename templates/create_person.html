@@ -1,0 +1,342 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8">-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--  <title>Create Person</title>-->
+<!--  <style>-->
+<!--    body {-->
+<!--      font-family: 'Poppins', Arial, sans-serif;-->
+<!--      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);-->
+<!--      margin: 0;-->
+<!--      padding: 0;-->
+<!--    }-->
+
+<!--    .container {-->
+<!--      max-width: 500px;-->
+<!--      margin: 60px auto;-->
+<!--      background: #fff;-->
+<!--      padding: 40px 30px;-->
+<!--      border-radius: 15px;-->
+<!--      box-shadow: 0 10px 25px rgba(0,0,0,0.15);-->
+<!--    }-->
+
+<!--    h2 {-->
+<!--      text-align: center;-->
+<!--      font-size: 2em;-->
+<!--      margin-bottom: 20px;-->
+<!--      color: #333;-->
+<!--    }-->
+
+<!--    form {-->
+<!--      display: flex;-->
+<!--      flex-direction: column;-->
+<!--    }-->
+
+<!--    input, select {-->
+<!--      margin-top: 12px;-->
+<!--      padding: 12px;-->
+<!--      border-radius: 8px;-->
+<!--      border: 1px solid #ccc;-->
+<!--      font-size: 16px;-->
+<!--    }-->
+
+<!--    button {-->
+<!--      margin-top: 20px;-->
+<!--      padding: 12px;-->
+<!--      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);-->
+<!--      color: #fff;-->
+<!--      font-size: 16px;-->
+<!--      font-weight: 600;-->
+<!--      border: none;-->
+<!--      border-radius: 50px;-->
+<!--      cursor: pointer;-->
+<!--      transition: all 0.3s ease;-->
+<!--      box-shadow: 0 5px 15px rgba(0,0,0,0.2);-->
+<!--    }-->
+
+<!--    button:hover {-->
+<!--      transform: translateY(-3px);-->
+<!--      box-shadow: 0 8px 20px rgba(0,0,0,0.25);-->
+<!--      background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);-->
+<!--    }-->
+
+<!--    .note {-->
+<!--      text-align: center;-->
+<!--      margin-top: 15px;-->
+<!--      font-size: 0.95em;-->
+<!--      color: #666;-->
+<!--    }-->
+<!--     .back-link-container {-->
+<!--      text-align: center;-->
+<!--      margin-top: 20px;-->
+<!--    }-->
+<!--    .back-link {-->
+<!--      display: inline-block;-->
+<!--      padding: 6px 18px;-->
+<!--      font-size: 16px;-->
+<!--      font-weight: 600;-->
+<!--      color: #fff;-->
+<!--      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);-->
+<!--      border-radius: 50px;-->
+<!--      text-decoration: none;-->
+<!--      transition: all 0.3s ease;-->
+<!--      box-shadow: 0 5px 15px rgba(0,0,0,0.2);-->
+<!--      margin: 5px;-->
+<!--    }-->
+<!--    .back-link:hover {-->
+<!--      transform: translateY(-3px);-->
+<!--      box-shadow: 0 8px 20px rgba(0,0,0,0.25);-->
+<!--      background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);-->
+<!--    }.-->
+
+<!--    @media (max-width: 480px) {-->
+<!--      .container {-->
+<!--        padding: 30px 20px;-->
+<!--      }-->
+
+<!--      input, select, button {-->
+<!--        font-size: 14px;-->
+<!--      }-->
+<!--    }-->
+<!--  </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--  <div class="container">-->
+<!--    <h2>Add Person</h2>-->
+
+<!--    <form method="POST" action="{% url 'create' %}" enctype="multipart/form-data">-->
+<!--      {% csrf_token %}-->
+<!--      <input type="text" name="name" placeholder="Name" required>-->
+<!--      <input type="number" name="age" placeholder="Age" required>-->
+<!--      <input type="text" name="eye_color" placeholder="Eye Color" required>-->
+<!--      <select name="gender" required>-->
+<!--        <option value="">Select Gender</option>-->
+<!--        <option value="M">Male</option>-->
+<!--        <option value="F">Female</option>-->
+<!--      </select>-->
+<!--      <input type="text" name="address" placeholder="Address" required>-->
+<!--      <input type="file" name="photo" required>-->
+<!--      <button type="submit">Add Person</button>-->
+<!--    </form>-->
+
+<!--    <div class="note">-->
+<!--      Upload the photo and details of a person to store in the database.-->
+<!--    </div>-->
+<!--      <div class="back-link-container">-->
+<!--      <a href="{% url 'home' %}" class="back-link">Back to Home</a>-->
+<!--      <a href="{% url 'matching' %}" class="back-link">Check Matching</a>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</body>-->
+<!--</html>-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Person</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input, select {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+    }
+
+    video, #preview {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+      display: none;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #36d1dc, #5b86e5);
+      margin-top: 10px;
+    }
+
+    .note {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.95em;
+      color: #666;
+    }
+
+    .back-link-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-link {
+      display: inline-block;
+      padding: 6px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      margin: 5px;
+    }
+
+    .back-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 30px 20px; }
+      input, select, button { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Add Person</h2>
+
+    <form id="personForm" method="POST" action="{% url 'create' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="number" name="age" placeholder="Age" required>
+      <input type="text" name="eye_color" placeholder="Eye Color" required>
+      <select name="gender" required>
+        <option value="">Select Gender</option>
+        <option value="M">Male</option>
+        <option value="F">Female</option>
+      </select>
+      <input type="text" name="address" placeholder="Address" required>
+
+      <!-- Photo upload / capture -->
+      <input type="file" id="photoInput" name="photo" accept="image/*" required>
+      <button type="button" id="openCamera" class="btn-secondary">📷 Take Photo from Camera</button>
+      <video id="camera" autoplay playsinline></video>
+      <button type="button" id="capture" class="btn-secondary" style="display:none;">📸 Capture Photo</button>
+      <img id="preview" alt="Preview">
+
+      <button type="submit" id="submitBtn">
+        <span id="btnText">Add Person</span>
+        <span id="btnLoader" style="display:none;">⏳ Saving...</span>
+      </button>
+    </form>
+
+    <div class="note">
+      Upload or take a photo to save the person in the database.
+    </div>
+
+    <div class="back-link-container">
+      <a href="{% url 'home' %}" class="back-link">🏠 Home</a>
+      <a href="{% url 'matching' %}" class="back-link">🔍 Check Matching</a>
+    </div>
+  </div>
+
+  <script>
+    const openCameraBtn = document.getElementById('openCamera');
+    const video = document.getElementById('camera');
+    const captureBtn = document.getElementById('capture');
+    const photoInput = document.getElementById('photoInput');
+    const preview = document.getElementById('preview');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnLoader = document.getElementById('btnLoader');
+
+    let stream = null;
+
+    // Camera open
+    openCameraBtn.addEventListener('click', () => {
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(s => {
+          stream = s;
+          video.srcObject = stream;
+          video.style.display = 'block';
+          captureBtn.style.display = 'inline-block';
+        })
+        .catch(() => {
+          alert("Camera access denied! You can still upload a photo manually.");
+        });
+    });
+
+    // Capture photo
+    captureBtn.addEventListener('click', () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      canvas.toBlob(blob => {
+        const file = new File([blob], "captured_photo.jpg", { type: 'image/jpeg' });
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        photoInput.files = dataTransfer.files;
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+        video.style.display = 'none';
+        captureBtn.style.display = 'none';
+        stream.getTracks().forEach(track => track.stop());
+      }, 'image/jpeg');
+    });
+
+    // Submit button loader
+    document.getElementById('personForm').addEventListener('submit', () => {
+      btnText.style.display = 'none';
+      btnLoader.style.display = 'inline';
+      submitBtn.disabled = true;
+    });
+  </script>
+</body>
+</html>
+

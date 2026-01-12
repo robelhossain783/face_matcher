@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Matcher - Match Face</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    input[type="file"] {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+    }
+
+    .back-link-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .back-link {
+      display: inline-block;
+      padding: 6px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      margin: 5px;
+    }
+    .back-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+    }
+
+    .result {
+      margin-top: 30px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .result img {
+      width: 180px;
+      margin-top: 15px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #camera {
+      width: 100%;
+      max-height: 300px;
+      border-radius: 12px;
+      margin-top: 15px;
+      display: none;
+    }
+
+    #preview {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+      display: none;
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 0.95em;
+      color: #555;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      input, button {
+        font-size: 14px;
+      }
+
+      .result img {
+        width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Match Face</h2>
+
+    <!-- Camera Button -->
+    <button type="button" id="openCamera">📷 Take Photo</button>
+    <video id="camera" autoplay playsinline></video>
+    <button type="button" id="capture" style="display:none; margin-top: 10px;">📸 Capture Photo</button>
+
+    <form id="matchForm" method="POST" action="{% url 'check_matching' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="file" id="photoInput" name="photo" required>
+<!--      <label for="photoInput">-->
+<!--        <button type="button">📁 Upload Photo</button>-->
+<!--      </label>-->
+      <img id="preview" alt="Preview">
+      <button type="submit" class="btn" id="matchBtn">
+        <span id="btnText">Match</span>
+        <span id="btnLoader" style="display:none;">⏳</span>
+    </button>
+    </form>
+
+    <div class="note">Upload a photo or take one with your camera to find the best match.</div>
+
+    <div class="result" id="result">
+      <!-- Matched results will appear here -->
+    </div>
+
+    <div class="back-link-container">
+      <a href="{% url 'home' %}" class="back-link">🏠 Home</a>
+      <a href="{% url 'create_person' %}" class="back-link">Add Person</a>
+    </div>
+  </div>
+
+  <script>
+    const openCameraBtn = document.getElementById('openCamera');
+    const video = document.getElementById('camera');
+    const captureBtn = document.getElementById('capture');
+    const photoInput = document.getElementById('photoInput');
+    const preview = document.getElementById('preview');
+
+    let cameraStream = null;
+
+    openCameraBtn.addEventListener('click', () => {
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+          cameraStream = stream;
+          video.srcObject = stream;
+          video.style.display = 'block';
+          captureBtn.style.display = 'inline-block';
+        })
+        .catch(err => {
+          alert("Camera access denied! You can still upload a photo.");
+        });
+    });
+
+    captureBtn.addEventListener('click', () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      canvas.toBlob(blob => {
+        const file = new File([blob], "captured_photo.jpg", { type: 'image/jpeg' });
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        photoInput.files = dataTransfer.files;
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+      }, 'image/jpeg');
+    });
+
+    // Submit form with loading
+    const matchForm = document.getElementById('matchForm');
+    const matchBtn = document.getElementById('matchBtn');
+    const btnText = document.getElementById('btnText');
+    const btnLoader = document.getElementById('btnLoader');
+
+    matchForm.addEventListener('submit', e => {
+      e.preventDefault();
+
+      // Show loader
+      btnText.style.display = 'none';
+      btnLoader.style.display = 'inline';
+
+      const formData = new FormData(matchForm);
+
+      fetch("{% url 'check_matching' %}", {
+        method: "POST",
+        body: formData,
+      })
+      .then(response => response.text())
+      .then(html => {
+        document.open();
+        document.write(html);
+        document.close();
+      })
+      .catch(err => {
+        alert("Error: " + err);
+        btnText.style.display = 'inline';
+        btnLoader.style.display = 'none';
+      });
+    });
+  </script>
+
+
+</body>
+</html>

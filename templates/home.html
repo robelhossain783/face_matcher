@@ -1,0 +1,271 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8">-->
+<!--  <title>Face Matcher</title>-->
+<!--  <style>-->
+<!--&lt;!&ndash;    body { font-family: Arial; padding: 20px; background: #f5f5f5; }&ndash;&gt;-->
+<!--&lt;!&ndash;    .container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }&ndash;&gt;-->
+<!--&lt;!&ndash;    h2 { text-align: center; }&ndash;&gt;-->
+<!--&lt;!&ndash;    form { margin-bottom: 20px; display: flex; flex-direction: column; }&ndash;&gt;-->
+<!--&lt;!&ndash;    input, select, button { margin-top: 10px; padding: 10px; border-radius: 5px; border: 1px solid #ccc; }&ndash;&gt;-->
+<!--&lt;!&ndash;    button { background: #007bff; color: #fff; border: none; cursor: pointer; }&ndash;&gt;-->
+<!--&lt;!&ndash;    button:hover { background: #0056b3; }&ndash;&gt;-->
+<!--&lt;!&ndash;    .result { text-align: center; margin-top: 20px; }&ndash;&gt;-->
+<!--&lt;!&ndash;    img { width: 150px; margin-top: 10px; border-radius: 10px; }&ndash;&gt;-->
+<!--      <style>-->
+<!--    body {-->
+<!--      font-family: Arial, sans-serif;-->
+<!--      background-color: #f5f5f5;-->
+<!--      margin: 0;-->
+<!--      padding: 0;-->
+<!--    }-->
+
+<!--    .container {-->
+<!--      max-width: 600px;-->
+<!--      margin: 50px auto;-->
+<!--      background: #fff;-->
+<!--      padding: 30px;-->
+<!--      border-radius: 10px;-->
+<!--      box-shadow: 0 5px 15px rgba(0,0,0,0.1);-->
+<!--    }-->
+
+<!--    h1 {-->
+<!--      text-align: center;-->
+<!--      color: #333;-->
+<!--    }-->
+
+<!--    .section {-->
+<!--      margin-bottom: 30px;-->
+<!--      text-align: center;-->
+<!--    }-->
+
+<!--    h2 {-->
+<!--      color: #555;-->
+<!--      margin-bottom: 15px;-->
+<!--    }-->
+
+<!--    .button-link {-->
+<!--      display: inline-block;-->
+<!--      padding: 12px 25px;-->
+<!--      background-color: #007bff;-->
+<!--      color: #fff;-->
+<!--      text-decoration: none;-->
+<!--      font-weight: bold;-->
+<!--      border-radius: 5px;-->
+<!--      transition: background-color 0.3s ease;-->
+<!--    }-->
+
+<!--    .button-link:hover {-->
+<!--      background-color: #0056b3;-->
+<!--    }-->
+
+<!--    .result {-->
+<!--      margin-top: 30px;-->
+<!--      text-align: center;-->
+<!--      font-size: 16px;-->
+<!--      color: #333;-->
+<!--    }-->
+<!--  </style>-->
+<!--  </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--    <div class="container">-->
+<!--    <h1>Face Matcher</h1>-->
+
+<!--    &lt;!&ndash; Add Person &ndash;&gt;-->
+<!--    <div class="section">-->
+<!--      <h2>Add Person</h2>-->
+<!--      <a href="{% url 'create_person' %}" class="button-link">Click Here to Add Person</a>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Match Face &ndash;&gt;-->
+<!--    <div class="section">-->
+<!--      <h2>Matching Person</h2>-->
+<!--      <a href="{% url 'matching' %}" class="button-link">Click Here for Matching</a>-->
+<!--    </div>-->
+
+<!--    <div class="result" id="result">-->
+<!--      &lt;!&ndash; Matched results will appear here if you handle it server-side &ndash;&gt;-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Matcher - Home</title>
+  <style>
+    /* Base Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 60px;
+      color: #fff;
+    }
+
+    header h1 {
+      font-size: 2.8em;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: 1.1em;
+      color: #e0f7fa;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: -50px auto 50px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #fff;
+      flex: 1 1 300px;
+      padding: 30px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    .card h2 {
+      font-size: 1.8em;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .card p {
+      font-size: 1em;
+      margin-bottom: 20px;
+      color: #666;
+    }
+
+    .button-link {
+      display: inline-block;
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .button-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+    }
+
+    .info-section {
+      text-align: center;
+      margin: 50px auto;
+      padding: 40px 20px;
+      max-width: 800px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .info-section h2 {
+      font-size: 2em;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .info-section p {
+      font-size: 1.1em;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #fff;
+      font-size: 0.9em;
+    }
+
+    @media(max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Welcome to Face Matcher</h1>
+    <p>Upload, store, and match faces efficiently using AI-powered facial recognition.</p>
+  </header>
+
+  <!-- Cards for actions -->
+  <div class="container">
+    <div class="card">
+      <h2>Add Person</h2>
+      <p>Register new individuals with photo and details into the database.</p>
+      <a href="{% url 'create_person' %}" class="button-link">Add Person</a>
+    </div>
+
+    <div class="card">
+      <h2>Match Face</h2>
+      <p>Upload a face photo and quickly find matching persons from the database.</p>
+      <a href="{% url 'matching' %}" class="button-link">Check Matching</a>
+    </div>
+  </div>
+
+  <!-- About Project -->
+  <div class="info-section">
+    <h2>About</h2>
+    <p>This Face Matcher project for find Person. It supports uploading face images, storing them in a secure database, and performing AI-based facial recognition for fast and accurate matching. The system provides match confidence percentages and makes face management easy.</p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Face Matcher. All rights reserved.
+    Designed by Defy
+  </footer>
+</body>
+</html>

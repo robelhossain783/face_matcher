@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Successfully</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    img {
+      max-width: 180px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    p {
+      margin: 8px 0;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .no-match {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .back-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      img {
+        max-width: 140px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+
+      .back-link {
+        font-size: 14px;
+        padding: 10px 20px;
+      }
+    }
+
+    .person-photo {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .person-photo:hover {
+    transform: scale(1.05);     /* hover এ একটু zoom effect */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  }
+
+  @media (max-width: 480px) {
+    .person-photo {
+      width: 140px;
+      height: 140px;
+    }
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Add Successfully</h1>
+
+    {% if add_info %}
+      <img src="{{ add_info.photo.url }}" alt="Added Photo" class="person-photo">
+      <p><b>Name:</b> {{ add_info.name }}</p>
+      <p><b>Age:</b> {{ add_info.age }}</p>
+      <p><b>Gender:</b> {{ add_info.gender }}</p>
+      <p><b>Eye Color:</b> {{ add_info.eye_color }}</p>
+      <p><b>Address:</b> {{ add_info.address }}</p>
+    {% else %}
+      <p class="no-match">Person add failed!</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="back-link">Back to Home</a>
+  </div>
+</body>
+</html>
